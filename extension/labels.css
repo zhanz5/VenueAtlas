@@ -1,0 +1,25 @@
+.va-tags {display:inline-flex!important;gap:3px!important;flex-wrap:wrap;align-items:center;vertical-align:middle;margin:0 6px;line-height:18px!important;text-indent:0!important;letter-spacing:normal!important}
+.va-tags .va-tag,.va-tags .va-lookup {
+  display:inline-flex!important;
+  align-items:center!important;
+  box-sizing:border-box!important;
+  height:18px!important;
+  padding:0 6px!important;
+  border:0!important;
+  border-radius:3px!important;
+  font:800 11px/18px system-ui,"Segoe UI","Microsoft YaHei",sans-serif!important;
+  letter-spacing:.1px!important;
+  white-space:nowrap!important;
+  text-transform:none!important;
+  text-shadow:none!important;
+  box-shadow:none!important;
+}
+.va-tags .va-tag {color:#fff!important}
+.va-tags .va-ccf[data-rank="A"],.va-tags .va-zone[data-rank="1"] {background:#b72923!important}
+.va-tags .va-ccf[data-rank="B"],.va-tags .va-zone[data-rank="2"] {background:#7138AD!important}
+.va-tags .va-ccf[data-rank="C"],.va-tags .va-zone[data-rank="3"] {background:#075a86!important}
+.va-tags .va-zone[data-rank="4"] {background:#414b59!important}
+.va-tags .va-core {background:#2d3cab!important}
+.va-tags .va-lookup {background:#f0f3f7!important;color:#41536b!important;cursor:pointer!important}
+.va-tags .va-lookup:hover {text-decoration:underline!important}
+.va-tags .va-note {font:12px/18px "Segoe UI","Microsoft YaHei",sans-serif!important;color:#55708a!important;white-space:normal!important}

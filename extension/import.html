@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>本地导入 · 刊会查</title>
+<link rel="stylesheet" href="popup.css">
+<body>
+<header><img src="icon48.png" width="36" height="36" alt=""><h1>中科院分区</h1><span>本地导入</span></header>
+<main>
+<h2>2025 年升级版</h2>
+<p>仅导入你有权使用的表格。在 Excel 中打开「期刊汇总」，将当前工作表另存为 CSV UTF-8，再选择文件。导入成功后，新表会替换原有分区。</p>
+<p>首行必须含「刊名」和「大类分区」。可选列有 ISSN、中文刊名、大类学科、Top 和小类分区明细。分区取值为 1 至 4。</p>
+<input type="file" id="file" accept=".csv,text/csv">
+<p id="status" role="status"></p>
+<button id="clear">清除本地分区</button>
+<footer>文件在本机处理，不会上传。导入或清除后，重新打开扩展弹窗即可查看结果。CCF 和 ICORE 不受影响。</footer>
+</main>
+<script src="import.js"></script>
+</body>
+</html>

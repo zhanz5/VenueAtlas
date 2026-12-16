@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "刊会查 · VenueAtlas",
+  "version": "1.0.5",
+  "description": "在 Google 学术、DBLP、PubMed 和 arXiv 标注 CCF、ICORE，支持本地导入中科院分区及 Crossref 出处核对。",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.crossref.org/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "刊会查 · 查询分区"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://scholar.google.com/*",
+        "https://scholar.google.com.hk/*",
+        "https://scholar.google.com.tw/*",
+        "https://scholar.google.co.jp/*",
+        "https://scholar.google.co.uk/*",
+        "https://scholar.google.de/*",
+        "https://scholar.google.fr/*",
+        "https://scholar.google.ca/*",
+        "https://scholar.google.com.au/*",
+        "https://scholar.google.co.in/*",
+        "https://scholar.google.com.sg/*",
+        "https://scholar.google.es/*",
+        "https://scholar.google.it/*",
+        "https://dblp.org/*",
+        "https://dblp.uni-trier.de/*",
+        "https://pubmed.ncbi.nlm.nih.gov/*",
+        "https://arxiv.org/*",
+        "https://www.arxiv.org/*"
+      ],
+      "js": [
+        "labels.js",
+        "page.js"
+      ],
+      "css": [
+        "labels.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

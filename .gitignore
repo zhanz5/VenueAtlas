@@ -1,0 +1,10 @@
+sources/
+node_modules/
+*.xlsx
+*.csv
+*.zip
+__pycache__/
+*.log
+.env*
+.DS_Store
+Thumbs.db

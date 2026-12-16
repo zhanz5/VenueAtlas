@@ -1,0 +1,51 @@
+const {chromium}=require('playwright');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const ext=path.resolve(process.argv[2]||'extension');
+const rows=require(path.join(ext,'data/venues.json'));
+assert.equal(rows.filter(r=>r.core).length,825);
+assert.equal(rows.filter(r=>r.ccf).length,677);
+assert(!rows.some(r=>r.zone||r.minor||r.subject||r.top||r.issn));
+(async()=>{
+  const ctx=await chromium.launchPersistentContext('',{channel:process.env.TEST_BROWSER||'chromium',headless:true,
+    args:['--disable-extensions-except='+ext,'--load-extension='+ext]});
+  try {
+    const worker=ctx.serviceWorkers()[0]||await ctx.waitForEvent('serviceworker',{timeout:8000});
+    const root=worker.url().replace(/worker\.js$/,'');
+    const popup=await ctx.newPage();
+    const errors=[];
+    ctx.on('weberror',e=>errors.push(e.error().message));
+    await popup.goto(root+'popup.html');
+    await popup.waitForSelector('#cvpr .va-core',{timeout:5000});
+    assert.equal(await popup.locator('#tpami .va-zone').count(),0);
+    await popup.locator('body').screenshot({path:'docs/popup.png'});
+    const p=await ctx.newPage();
+    const url='https://scholar.google.com/scholar?q=demo';
+    const html=['CVPR','ICML','TPAMI','Demo Journal'].map(v=>'<div class="gs_r gs_or"><div class="gs_a">Author - '+v+', 2025 - Example</div></div>').join('');
+    await p.route(url,r=>r.fulfill({contentType:'text/html',body:html}));
+    await p.goto(url);
+    await p.waitForSelector('.va-core',{timeout:5000});
+    assert.equal(await p.locator('.va-core').count(),2);
+    const page=await ctx.newPage();
+    await page.goto(root+'import.html');
+    const csv=content=>page.locator('#file').setInputFiles({name:'sample.csv',mimeType:'text/csv',buffer:Buffer.from(content)});
+    await csv('刊名,大类分区,ISSN,Top,大类学科\nDemo Journal,2,1234-5678,否,示例\n"Example, Two",3,2222-3333,否,示例\nIEEE Transactions on Pattern Analysis and Machine Intelligence,4,3333-4444,否,测试');
+    await page.getByText(/已导入 3/).waitFor({timeout:3000});
+    await p.waitForSelector('.va-zone[data-rank="4"]',{timeout:5000});
+    assert.equal(await p.locator('.va-zone').count(),2);
+    assert.equal(await p.locator('.va-ccf').count(),3);
+    await popup.locator('#query').fill('1234-5678');
+    await popup.waitForSelector('#results .va-zone',{timeout:3000});
+    assert.equal(await popup.locator('#results .va-zone').evaluate(t=>getComputedStyle(t).backgroundColor),'rgb(113, 56, 173)');
+    await csv('刊名,大类分区\nDemo,9');
+    await page.getByText(/未更改/).waitFor({timeout:3000});
+    page.on('dialog',d=>d.accept());
+    await page.locator('#clear').click();
+    await p.waitForSelector('.va-zone',{state:'detached',timeout:4500});
+    await p.waitForSelector('.va-ccf',{timeout:4500});
+    assert.equal(await p.locator('.va-zone').count(),0);
+    assert.equal(await p.locator('.va-ccf').count(),3);
+    assert.deepEqual(errors,[]);
+    console.log('Public package checks passed.');
+  } finally {await ctx.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
