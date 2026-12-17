@@ -1,5 +1,5 @@
 'use strict';
-const defaults={ccf:true,core:true,zone:true,crossref:true};
+const defaults={ccf:true,core:true,zone:true,dblp:false,crossref:true};
 function details(r) {
   return [r.name, r.ccf && 'CCF 第七版 · '+r.area+' · '+r.ccf,
     r.core && 'ICORE 2026 · '+r.core,

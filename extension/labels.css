@@ -23,3 +23,5 @@
 .va-tags .va-lookup {background:#f0f3f7!important;color:#41536b!important;cursor:pointer!important}
 .va-tags .va-lookup:hover {text-decoration:underline!important}
 .va-tags .va-note {font:12px/18px "Segoe UI","Microsoft YaHei",sans-serif!important;color:#55708a!important;white-space:normal!important}
+.va-tags .va-published {font-weight:650!important;color:#244666!important;margin-right:2px;text-decoration:none!important}
+.va-tags a.va-published:hover {text-decoration:underline!important}

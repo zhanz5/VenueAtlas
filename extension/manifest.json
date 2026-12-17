@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "刊会查 · VenueAtlas",
-  "version": "1.0.5",
+  "version": "1.0.12",
   "description": "在 Google 学术、DBLP、PubMed 和 arXiv 标注 CCF、ICORE，支持本地导入中科院分区及 Crossref 出处核对。",
   "icons": {
     "16": "icon16.png",
@@ -13,7 +13,8 @@
     "storage"
   ],
   "host_permissions": [
-    "https://api.crossref.org/*"
+    "https://api.crossref.org/*",
+    "https://api.dblp.org/*"
   ],
   "background": {
     "service_worker": "worker.js"
