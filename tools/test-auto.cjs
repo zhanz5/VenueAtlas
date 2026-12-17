@@ -2,7 +2,6 @@
 const {chromium}=require('playwright');
 const path=require('node:path'),assert=require('node:assert/strict');
 const ext=path.resolve(process.argv[2]||'extension');
-const full=require(path.join(ext,'data/venues.json')).some(r=>r.zone);
 const live=process.env.LIVE_DBLP==='1';
 const title='All Vehicles Can Lie: Efficient Adversarial Defense in Fully Untrusted-Vehicle Collaborative Perception via Pseudo-Random Bayesian Inference';
 const profile=process.argv.includes('--profile');
@@ -25,16 +24,14 @@ const html=profile?profileHTML:'<meta charset=utf-8><style>body{font:14px/21px A
     const popup=await ctx.newPage();
     await popup.goto(worker.url().replace(/worker\.js$/,'popup.html'));
     await popup.waitForSelector('#cvpr .va-tag',{timeout:7000});
-    assert.equal(await popup.locator('#dblp').isChecked(),full);
     const edge=await popup.locator('#dblp-consent').count();
-    if(!full){
+    assert.equal(await popup.locator('#dblp').isChecked(),!edge);
+    if(edge){
       await popup.locator('#dblp').click();
-      if(edge){
-        await popup.locator('#dblp-consent [value="cancel"]').click();
-        assert.equal(await popup.locator('#dblp').isChecked(),false);
-        await popup.locator('#dblp').click();
-        await popup.locator('#dblp-consent [value="allow"]').click();
-      }
+      await popup.locator('#dblp-consent [value="cancel"]').click();
+      assert.equal(await popup.locator('#dblp').isChecked(),false);
+      await popup.locator('#dblp').click();
+      await popup.locator('#dblp-consent [value="allow"]').click();
     }
     await worker.evaluate(async ({title,live})=>{
       if(!live)await chrome.storage.local.set({crossref:false});
@@ -121,6 +118,12 @@ const html=profile?profileHTML:'<meta charset=utf-8><style>body{font:14px/21px A
     assert.deepEqual(checks,['TPAMI',true,false,false,false,false,false]);
     await popup.locator('#dblp').click();
     await worker.evaluate(()=>chrome.storage.local.set({crossref:false}));
+    await page.waitForTimeout(450);
+    assert.equal(await page.locator('.va-tags').count(),0);
+    await popup.reload();
+    await popup.waitForSelector('#cvpr .va-tag',{timeout:7000});
+    assert.equal(await popup.locator('#dblp').isChecked(),false);
+    await page.reload();
     await page.waitForTimeout(450);
     assert.equal(await page.locator('.va-tags').count(),0);
     assert.equal(await worker.evaluate(()=>self.calls.length),1);

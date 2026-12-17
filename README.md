@@ -12,7 +12,7 @@
 2. 打开 `edge://extensions` 或 `chrome://extensions`，启用「开发者模式」，点击「加载已解压的扩展程序」，选择包含 `manifest.json` 的目录。如果下载了整个仓库，请选择其中的 `extension` 文件夹。
 3. 刷新已打开的学术页面。点击工具栏扩展图标即可搜索 CVPR、TPAMI、ICLR 等名称，也可单独开关网页标签。
 
-**想自动查找预印本的正式版，请在弹窗中打开 DBLP。** 公开版默认关闭此项。启用后，即使 Google 学术作者主页没有「所有版本」链接，扩展也能尝试匹配正式刊会。
+**GitHub 公开版默认开启 DBLP 自动查询。** 即使 Google 学术作者主页没有「所有版本」链接，扩展也会尝试查找预印本的正式刊会。查询时会将论文标题发送给 DBLP。可在弹窗中关闭此项，更新时保留已保存的开关设置。
 
 从旧版升级时，请确认扩展管理页显示的版本为 1.0.12。如果浏览器加载的是旧版的独立副本，请改为加载新版解压目录，并停用旧版以免重复标注。
 
@@ -23,7 +23,7 @@
 | [CCF 推荐目录](https://www.ccf.org.cn/Academic_Evaluation/By_category/) | 第七版，2026-03-31 | 386 条会议、295 条期刊，合并了 4 条跨领域重复期刊 |
 | [ICORE](https://portal.core.edu.au/conf-ranks/?source=ICORE2026) | 2026 | 825 条有等级的会议，保留 Australasian 等地区标识 |
 | 中科院分区 | 2025 升级版 | 仅在用户本地导入后显示大类分区、小类和 Top |
-| [DBLP](https://api.dblp.org/v1/) | 实时查询 | 查找预印本的正式版，默认关闭 |
+| [DBLP](https://api.dblp.org/v1/) | 实时查询 | 查找预印本的正式版，默认开启 |
 | [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) | 实时查询 | 核对被截断或未识别的论文出处 |
 
 CCF A 和 1 区用砖红色，B 和 2 区用紫罗兰色，C 和 3 区用深蓝色。4 区用深灰，ICORE 用靛蓝。三个目录独立匹配，鼠标悬停可查看详情。等级使用上述版本，未按论文发表年份回溯。
